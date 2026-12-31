@@ -38,13 +38,14 @@ pipeline {
                     file(credentialsId: 'resume-pdf', variable: 'RESUME_SRC')
                 ]) {
                     sh '''
-                        cp "$PROFILE_SRC" profile
-                        cp "$RESUME_SRC" "$WORKSPACE/$RESUME_NAME"
-                        rm -f "$BOT_HOME/naukri-bot-profile/SingletonLock"
-                        RESUME_PATH="$WORKSPACE/$RESUME_NAME" \
-                        xvfb-run -a --server-args="-screen 0 1920x1080x24" \
-                            mvn exec:java -Dexec.mainClass=com.automation.main.NaukriRunner
-                    '''
+						    umask 002
+						    cp "$PROFILE_SRC" profile
+						    cp "$RESUME_SRC" "$WORKSPACE/$RESUME_NAME"
+						    rm -f "$BOT_HOME/naukri-bot-profile/SingletonLock" || true
+						    RESUME_PATH="$WORKSPACE/$RESUME_NAME" \
+						    xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+						        mvn exec:java -Dexec.mainClass=com.automation.main.NaukriRunner
+						'''
                 }
             }
         }
